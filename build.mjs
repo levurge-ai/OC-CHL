@@ -1,5 +1,5 @@
 // Offer Control™ changelog (CHL): an independent site, like blog.offercontrol.ai, integrated into docs + developers.
-// Code: APP 3. (OC™)-(APP™)-(GUI™)/(OC™)-(GUI™)-(CHL); public repo OC-CHL (offercontrol-ai + levurge-ai).
+// Code: APP 3. (OC™)-(APP™)-(GUI™)/1. (OC-GUI™)-(WEB™)/(OC™)-(GUI™)-(CHL); public repo OC-CHL (offercontrol-ai + levurge-ai).
 // ONE source (entries/*.md), three outputs:
 //   1. changelog.offercontrol.ai = public/ (this site; Cloudflare Workers static assets)
 //   2. developers.offercontrol.ai/changelog = <DOCS_ROOT>/1. (DOCs™)-(OC-DEVELOPERS)/src/pages/changelog.html (then that site's build)
@@ -27,8 +27,16 @@ import { fileURLToPath } from "node:url";
 const DIR = dirname(fileURLToPath(import.meta.url));
 const SITE = "https://changelog.offercontrol.ai";
 const OUT = join(DIR, "public");
-// The docs + developers sources live in the APP DOCs folder, two levels up from GUI/CHL.
-const DOCS_ROOT = join(DIR, "..", "..", "7. (OC.™)-(APP™)-(DOCs™)");
+// The docs + developers sources live in the APP DOCs folder (a folder ending "(DOCs™)" beside an ancestor of this one).
+// Found by walking up, so moving CHL inside GUI (e.g. into 1. (OC-GUI™)-(WEB™)) never breaks the copies.
+const findDocsRoot = () => {
+  for (let d = DIR, i = 0; i < 6; i++, d = dirname(d)) {
+    const hit = existsSync(dirname(d)) && readdirSync(dirname(d)).find((n) => n.endsWith("(DOCs™)"));
+    if (hit) return join(dirname(d), hit);
+  }
+  return join(DIR, "__docs_not_found__");
+};
+const DOCS_ROOT = findDocsRoot();
 const DEV_PAGE = join(DOCS_ROOT, "1. (DOCs™)-(OC-DEVELOPERS)", "src", "pages", "changelog.html");
 const DOCS_PAGE = join(DOCS_ROOT, "2. (DOCs™)-(OC-GUIDES)", "content", "changelog.mdx");
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -271,4 +279,4 @@ if (!only) {
   if (existsSync(dirname(DEV_PAGE))) devCopy(entries); else console.warn("developers source not found, copy skipped");
   if (existsSync(dirname(DOCS_PAGE))) docsCopy(entries); else console.warn("docs source not found, copy skipped");
 }
-console.log(`changelog: ${entries.length} releases, latest v${entries[0].version} (${fullDate(entries[0].date)})${only ? "" : "; developers + docs copies written (now run their builds)"}`);
+console.log(`changelog: ${entries.length} releases, latest v${entries[0].version} (${fullDate(entries[0].date)})${only ? "" : existsSync(dirname(DEV_PAGE)) && existsSync(dirname(DOCS_PAGE)) ? "; developers + docs copies written (now run their builds)" : "; copies skipped"}`);
