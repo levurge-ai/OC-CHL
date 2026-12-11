@@ -1,0 +1,8 @@
+// Offer Control™ changelog: static files on Cloudflare Workers (static assets, no Worker code).
+// changelog.offercontrol.ai = public/, built by `node build.mjs` from entries/.
+{
+  "name": "oc-changelog",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./public", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "changelog.offercontrol.ai", "custom_domain": true }]
+}

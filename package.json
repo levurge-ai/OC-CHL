@@ -1,0 +1,10 @@
+{
+  "name": "oc-changelog",
+  "private": true,
+  "type": "module",
+  "description": "Offer Control™ changelog (changelog.offercontrol.ai): one source in entries/, also copied to docs + developers",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node build.mjs && npx --yes serve@14.2.4 public -l 8790"
+  }
+}
