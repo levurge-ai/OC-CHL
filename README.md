@@ -8,13 +8,17 @@ It is its own site, and it is also built into the Offer Control™ docs and deve
 
 - [docs.offercontrol.ai/changelog](https://docs.offercontrol.ai/changelog)
 
-Subscribe: [RSS](https://changelog.offercontrol.ai/rss.xml) · For AI tools: [llms.txt](https://changelog.offercontrol.ai/llms.txt)
+Subscribe: [RSS](https://changelog.offercontrol.ai/rss/index.xml) · For AI tools: [llms.txt](https://changelog.offercontrol.ai/llms.txt)
 
 ## How a release reads
 
-Each release header shows the **version first**, then the **full date**: `v0.1.1 · November 17, 2026`.
+The changelog is its own site with its own top bar, like the Offer Control™ blog.
 
-The site has a product filter, product tags on each release, one page per release (`/post/<YYYY-MM-DD-slug>`) and an RSS feed.
+Each release shows its **version first**, then the **full date** (`v0.1.1` over `November 17, 2026`) in the left gutter of a timeline. On narrow screens they sit on one line above the title.
+
+The home page has a searchable product filter (`/?product=<product>`) and buttons for RSS. Each release has product tags and its own page (`/post/<YYYY-MM-DD-slug>`) with **Copy as Markdown** and **View as Markdown** (`/post/<slug>.md`). Light and dark themes follow the system, with a toggle.
+
+RSS: every product at `/rss/index.xml`, or one product at `/rss/<product>.xml` (list at `/rss/`).
 
 ## Versions
 
